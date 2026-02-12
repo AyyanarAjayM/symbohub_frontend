@@ -37,18 +37,19 @@ const EmailHistory = () => {
     }
   };
 
-  const getStatusIcon = (status) => {
-    switch (status) {
-      case 'SENT':
-        return <FaPaperPlane className="sent" />;
-      case 'DELIVERED':
-        return <FaCheckCircle className="delivered" />;
-      case 'READ':
-        return <FaCheckCircle className="read" />;
-      default:
-        return <FaClock className="pending" />;
-    }
-  };
+const getStatusIcon = (status) => {
+  switch (status) {
+    case 'SENT':
+      return <FaCheckCircle className="delivered" />; // received successfully
+    case 'DELIVERED':
+      return <FaCheckCircle className="delivered" />;
+    case 'READ':
+      return <FaCheckCircle className="read" />;
+    default:
+      return <FaClock className="pending" />;
+  }
+};
+
 
   if (loading) {
     return (
@@ -137,13 +138,26 @@ const EmailHistory = () => {
                   <td>
                     <span className={`status-badge ${email.status.toLowerCase()}`}>
                       {getStatusIcon(email.status)}
-                      {email.status.charAt(0).toUpperCase() + email.status.slice(1).toLowerCase()}
+                     {email.status === 'SENT'
+  ? 'Received'
+  : email.status.charAt(0).toUpperCase() + email.status.slice(1).toLowerCase()}
+
                     </span>
                   </td>
                   <td>
-                    <button className="btn-secondary">
-                      View Details
-                    </button>
+                   <button
+  className="btn-secondary"
+  onClick={() => {
+    if (email.brochurePath) {
+      window.open(email.brochurePath, '_blank');
+    } else {
+      alert("Brochure file not available");
+    }
+  }}
+>
+  View Details
+</button>
+
                   </td>
                 </tr>
               ))}

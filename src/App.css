@@ -34,10 +34,10 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: var(--bg-dark);
+  background: radial-gradient(circle at top, #0f172a, #020617);
   color: var(--text-primary);
-  line-height: 1.6;
 }
+
 
 .app {
   min-height: 100vh;
@@ -1179,4 +1179,23 @@ p {
   .card {
     break-inside: avoid;
   }
+  .card,
+.form,
+.college-card,
+.stat-card,
+.data-table,
+.info-box {
+  backdrop-filter: blur(10px);
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.data-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(37, 99, 235, 0.08);
+  transform: scale(1.01);
+}
+
 }

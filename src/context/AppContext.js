@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { collegeApi } from '../services/Api';
+import BrochureSuccess from '../pages/department/BrochureSuccess';
 
 const AppContext = createContext();
 
@@ -78,6 +79,16 @@ const getCollegeDepartments = async (collegeId) => {
   return response.data.data;
 };
 
+const getDepartmentBrochures = async (departmentId) => {
+  try {
+    const response = await collegeApi.getDepartmentBrochures(departmentId);
+    return response.data.data;
+  } catch (error) {
+    throw new Error(
+      error.response?.data?.message || 'Failed to fetch department brochures'
+    );
+  }
+};
 
 const getDepartmentStats = async () => {
   const response = await collegeApi.getDepartmentStats(
@@ -522,8 +533,11 @@ const rejectCollege = async (collegeId) => {
     
     // Departments
     createDepartment,
+
+    
     getDepartmentProfile,
     getMyBrochures,
+    getDepartmentBrochures,
     getDepartmentStats,
     getEmailHistory,
   

@@ -8,7 +8,7 @@ import Alert from '../../components/Alert';
 const DepartmentView = () => {
   const { collegeId, departmentId } = useParams();
   const navigate = useNavigate();
-  const { getCollegeDetails, getDepartmentBrochures } = useApp();
+  const { getCollegeDetails,getCollegeDepartments, getDepartmentBrochures } = useApp();
   
   const [college, setCollege] = useState(null);
   const [department, setDepartment] = useState(null);
@@ -20,33 +20,40 @@ const DepartmentView = () => {
     loadDepartmentData();
   }, [collegeId, departmentId]);
 
-  const loadDepartmentData = async () => {
-    try {
-      setLoading(true);
-      setError('');
-      
-      // First get college details
-      const collegeData = await getCollegeDetails(collegeId);
-      setCollege(collegeData);
-      
-      // Find the specific department from college's departments
-      const dept = collegeData.departments?.find(d => d.id.toString() === departmentId);
-      if (!dept) {
-        throw new Error('Department not found');
-      }
-      setDepartment(dept);
-      
-      // Get department brochures
-      const brochuresData = await getDepartmentBrochures(collegeId, departmentId);
-      setBrochures(brochuresData);
-      
-    } catch (error) {
-      setError(error.message || 'Failed to load department data');
-      console.error('Error loading department:', error);
-    } finally {
-      setLoading(false);
+const loadDepartmentData = async () => {
+  try {
+    setLoading(true);
+    setError('');
+
+    // Get college
+    const collegeData = await getCollegeDetails(collegeId);
+    setCollege(collegeData);
+
+    // Get departments separately
+    const departments = await getCollegeDepartments(collegeId);
+
+    const dept = departments.find(
+      d => d.id.toString() === departmentId
+    );
+
+    if (!dept) {
+      throw new Error('Department not found');
     }
-  };
+
+    setDepartment(dept);
+
+    // Get brochures
+    const brochuresData = await getDepartmentBrochures(departmentId);
+    setBrochures(brochuresData);
+
+  } catch (error) {
+    setError(error.message || 'Failed to load department data');
+    console.error('Error loading department:', error);
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   if (loading) {
     return (
@@ -118,15 +125,15 @@ const DepartmentView = () => {
                     <span className="file-type-badge">{brochure.fileType}</span>
                   </td>
                   <td>
-                    <button 
-                      className="btn-secondary"
-                      onClick={() => {
-                        // In a real app, you'd open the file or show preview
-                        alert(`Opening brochure: ${brochure.title}`);
-                      }}
-                    >
-                      View Details
-                    </button>
+                   <button
+  className="btn-secondary"
+  onClick={() => {
+    window.open(`http://localhost:8080/uploads/${brochure.filePath}`, '_blank');
+  }}
+>
+  View
+</button>
+
                   </td>
                 </tr>
               ))}

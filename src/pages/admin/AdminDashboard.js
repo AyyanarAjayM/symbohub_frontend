@@ -36,25 +36,28 @@ const AdminDashboard = () => {
   }, [state.userType]);
 
   const loadDashboardData = async () => {
-    try {
-      setLoading(true);
-      setError('');
-      
-      const statsData = await getAdminStats();
-      setStats({
-        pending: statsData.pendingColleges || 0,
-        approved: statsData.totalColleges || 0,
-        departments: statsData.totalDepartments || 0,
-        brochures: statsData.totalBrochures || 0
-      });
-      
-    } catch (error) {
-      setError(error.message || 'Failed to load dashboard data');
-      console.error('Error loading admin dashboard:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    setLoading(true);
+    setError('');
+    
+    const statsData = await getAdminStats();
+
+    const s = statsData.stats;   // ⭐ important
+console.log(statsData);
+    setStats({
+      pending: s.pendingColleges || 0,
+      approved: s.approvedColleges || 0,   // fixed
+      departments: s.totalDepartments || 0,
+      brochures: s.totalBrochures || 0
+    });
+    
+  } catch (error) {
+    setError(error.message || 'Failed to load dashboard data');
+    console.error('Error loading admin dashboard:', error);
+  } finally {
+    setLoading(false);
+  }
+};
 
   const handleLogout = () => {
     logout();

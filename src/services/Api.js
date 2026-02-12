@@ -43,6 +43,10 @@ export const collegeApi = {
     });
   },
  // Add these endpoints:
+ getCollegeDetails: async (collegeId) => {
+  return api.get(`/colleges/${collegeId}`);
+},
+
   getCollegeProfile: async () => {
     return api.get('/colleges/profile');
   },
@@ -53,9 +57,9 @@ getMyDepartments: async () => {
     return api.get('/departments/profile');
   },
 
-  getDepartmentBrochures: async (departmentId) => {
-    return api.get(`/departments/${departmentId}/brochures`);
-  },
+getDepartmentBrochures: async (departmentId) => {
+  return api.get(`/departments/public/${departmentId}/brochures`);
+},
 
   getDepartmentStats: async (departmentId) => {
     return api.get(`/departments/${departmentId}/dashboard`);

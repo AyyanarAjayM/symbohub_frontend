@@ -22,6 +22,7 @@ import DepartmentLogin from './pages/department/DepartmentLogin';
 import DepartmentDashboard from './pages/department/DepartmentDashboard';
 import UploadBrochure from './pages/department/UploadBrochure';
 import EmailHistory from './pages/department/EmailHistory';
+import BrochureSuccess from './pages/department/BrochureSuccess';
 
 // Admin Routes
 import AdminLogin from './pages/admin/AdminLogin';
@@ -41,8 +42,8 @@ function App() {
             <Routes>
               {/* Public Routes */}
               <Route path="/" element={<Home />} />
-              <Route path="/college/:collegeName" element={<CollegeView />} />
-              <Route path="/college/:collegeName/department/:deptName" element={<DepartmentView />} />
+              <Route path="/college/:collegeId" element={<CollegeView />} />
+              <Route path="/college/:collegeId/department/:departmentId" element={<DepartmentView />} />
               
               {/* College Routes */}
               <Route path="/college-register" element={<CollegeRegister />} />
@@ -57,6 +58,7 @@ function App() {
               <Route path="/department-dashboard" element={<DepartmentDashboard />} />
               <Route path="/upload-brochure" element={<UploadBrochure />} />
               <Route path="/email-history" element={<EmailHistory />} />
+              <Route path="/brochure-success" element={<BrochureSuccess />} />
               
               {/* Admin Routes */}
               <Route path="/admin-login" element={<AdminLogin />} />

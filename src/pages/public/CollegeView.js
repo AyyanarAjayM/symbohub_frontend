@@ -17,9 +17,21 @@ const CollegeView = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  // useEffect(() => {
+  //   loadCollegeData();
+  // }, [collegeId]);
   useEffect(() => {
-    loadCollegeData();
-  }, [collegeId]);
+  if (!collegeId) return;
+  loadCollegeData();
+}, [collegeId]);
+
+useEffect(() => {
+  if (!collegeId) {
+    console.error("College ID is missing in URL");
+    return;
+  }
+  loadCollegeData();
+}, [collegeId]);
 
   const loadCollegeData = async () => {
     try {

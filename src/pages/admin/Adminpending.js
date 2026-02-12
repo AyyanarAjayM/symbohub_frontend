@@ -172,20 +172,12 @@ const AdminPending = () => {
                   <td>{college.address}</td>
                   <td>{college.registrationDate}</td>
                 
-  <td>
+ 
+    <td>
   {college.staffIdPath ? (
     <button
       className="btn-icon"
-      onClick={() => {
-        const baseUrl = 'http://localhost:8080';
-        const normalizedPath = college.staffIdPath
-          .replace(/\\/g, '/')
-          .replace(/^\/+/, '')     // remove leading /
-          .replace(/^uploads\//, ''); // avoid double uploads
-
-        const url = `${baseUrl}/uploads/${normalizedPath}`;
-        window.open(url, '_blank', 'noopener,noreferrer');
-      }}
+      onClick={() => window.open(college.staffIdPath, '_blank')}
       title="View Staff ID"
     >
       <FaFilePdf /> View
@@ -194,6 +186,8 @@ const AdminPending = () => {
     <span className="text-muted">Not uploaded</span>
   )}
 </td>
+
+
 
 
 
