@@ -8,6 +8,12 @@ import Alert from '../../components/Alert';
 const Home = () => {
   const { state, fetchApprovedColleges } = useApp();
   const [loading, setLoading] = useState(true);
+  const [searchDistrict, setSearchDistrict] = useState('');
+
+  const filteredColleges = state.approvedColleges.filter(college => {
+    if (!searchDistrict) return true;
+    return college.address?.toLowerCase().includes(searchDistrict.toLowerCase());
+  });
 
   useEffect(() => {
     loadColleges();
@@ -44,23 +50,43 @@ const Home = () => {
             <FaSpinner className="spinner" />
             <p>Loading colleges...</p>
           </div>
-        ) : state.approvedColleges.length === 0 ? (
-          <div className="empty-state">
-            <p>No colleges have been approved yet.</p>
-          </div>
         ) : (
-          <div className="grid">
-            {state.approvedColleges.map(college => (
-              <Card
-                key={college.id}
-                title={college.name}
-                description={college.address}
-                icon={FaUniversity}
-                to={`/college/${college.id}`}
-                accent
+          <>
+            <div className="search-container" style={{ marginBottom: '2rem' }}>
+              <input
+                type="text"
+                placeholder="Search colleges by district..."
+                value={searchDistrict}
+                onChange={(e) => setSearchDistrict(e.target.value)}
+                style={{ 
+                  width: '100%', 
+                  padding: '1rem', 
+                  borderRadius: '8px', 
+                  border: '1px solid #ddd',
+                  fontSize: '1rem'
+                }}
               />
-            ))}
-          </div>
+            </div>
+            
+            {filteredColleges.length === 0 ? (
+              <div className="empty-state">
+                <p>{searchDistrict ? `No colleges found in "${searchDistrict}".` : 'No colleges have been approved yet.'}</p>
+              </div>
+            ) : (
+              <div className="grid">
+                {filteredColleges.map(college => (
+                  <Card
+                    key={college.id}
+                    title={college.name}
+                    description={college.address}
+                    icon={FaUniversity}
+                    to={`/college/${college.id}`}
+                    accent
+                  />
+                ))}
+              </div>
+            )}
+          </>
         )}
       </div>
 

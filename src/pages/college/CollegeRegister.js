@@ -12,7 +12,9 @@ const CollegeRegister = () => {
     email: '',
     password: '',
     confirmPassword: '',
-    address: '',
+    area: '',
+    district: '',
+    state: '',
   });
   
   const [staffIdFile, setStaffIdFile] = useState(null);
@@ -35,7 +37,9 @@ const CollegeRegister = () => {
     if (formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = 'Passwords do not match';
     }
-    if (!formData.address.trim()) newErrors.address = 'Address is required';
+    if (!formData.area.trim()) newErrors.area = 'Area is required';
+    if (!formData.district.trim()) newErrors.district = 'District is required';
+    if (!formData.state.trim()) newErrors.state = 'State is required';
     if (!staffIdFile) newErrors.staffId = 'Staff ID card is mandatory';
     
     return newErrors;
@@ -57,7 +61,7 @@ const CollegeRegister = () => {
       name: formData.name,
       email: formData.email,
       password: formData.password,
-      address: formData.address,
+      address: `${formData.area}, ${formData.district}, ${formData.state}`,
       staffIdFile: staffIdFile,
     };
 
@@ -173,21 +177,57 @@ const CollegeRegister = () => {
             </div>
           </div>
           
-          <div className="form-group">
-            <label htmlFor="address">College Address *</label>
-            <textarea
-              id="address"
-              value={formData.address}
-              onChange={(e) => {
-                setFormData({ ...formData, address: e.target.value });
-                setErrors({ ...errors, address: '' });
-              }}
-              placeholder="Full college address"
-              rows="3"
-              className={errors.address ? 'error' : ''}
-              disabled={loading}
-            />
-            {errors.address && <span className="error-message">{errors.address}</span>}
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="area">Area *</label>
+              <input
+                id="area"
+                type="text"
+                value={formData.area}
+                onChange={(e) => {
+                  setFormData({ ...formData, area: e.target.value });
+                  setErrors({ ...errors, area: '' });
+                }}
+                placeholder="City/Area"
+                className={errors.area ? 'error' : ''}
+                disabled={loading}
+              />
+              {errors.area && <span className="error-message">{errors.area}</span>}
+            </div>
+            
+            <div className="form-group">
+              <label htmlFor="district">District *</label>
+              <input
+                id="district"
+                type="text"
+                value={formData.district}
+                onChange={(e) => {
+                  setFormData({ ...formData, district: e.target.value });
+                  setErrors({ ...errors, district: '' });
+                }}
+                placeholder="District"
+                className={errors.district ? 'error' : ''}
+                disabled={loading}
+              />
+              {errors.district && <span className="error-message">{errors.district}</span>}
+            </div>
+            
+            <div className="form-group">
+              <label htmlFor="state">State *</label>
+              <input
+                id="state"
+                type="text"
+                value={formData.state}
+                onChange={(e) => {
+                  setFormData({ ...formData, state: e.target.value });
+                  setErrors({ ...errors, state: '' });
+                }}
+                placeholder="State"
+                className={errors.state ? 'error' : ''}
+                disabled={loading}
+              />
+              {errors.state && <span className="error-message">{errors.state}</span>}
+            </div>
           </div>
           
           <div className="form-group">
